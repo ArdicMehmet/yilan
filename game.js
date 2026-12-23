@@ -1,7 +1,9 @@
 const CELL_SIZE = 30;
 const GRID_SIZE = 20;
 const PHONE_ROWS = 18;
-const PHONE_BAR_PX = 44; // height of the score bar on a phone
+// Space around the phone board, matching style.css.
+const PHONE_SIDE_GAP_PX = 32;
+const PHONE_TOP_BOTTOM_PX = 76; // score bar plus gaps
 // Phones get a flat, screen-filling board; everything else keeps the tilted square.
 const isPhone = matchMedia("(pointer: coarse)").matches && Math.min(screen.width, screen.height) < 600;
 const START_DELAY_MS = 150;
@@ -101,7 +103,7 @@ function sizeBoard() {
   const long = Math.max(window.innerWidth, window.innerHeight);
   const short = Math.min(window.innerWidth, window.innerHeight);
   rows = isPhone ? PHONE_ROWS : GRID_SIZE;
-  columns = isPhone ? Math.round(PHONE_ROWS * long / (short - PHONE_BAR_PX)) : GRID_SIZE;
+  columns = isPhone ? Math.round(PHONE_ROWS * (long - PHONE_SIDE_GAP_PX) / (short - PHONE_TOP_BOTTOM_PX)) : GRID_SIZE;
   boardWidth = columns * CELL_SIZE;
   boardHeight = rows * CELL_SIZE;
   viewHeight = isPhone ? boardHeight : 540;

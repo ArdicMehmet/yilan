@@ -10,7 +10,7 @@
 </head>
 <body>
   <canvas id="scenery" aria-hidden="true"></canvas>
-  <div id="rotate" hidden><span>&#8635;</span>Telefonu yan çevir</div>
+  <div id="rotate" hidden><span>&#8635;</span>Oyunu oynamak için telefonun ekran döndürmesini aç ve yan çevir</div>
 
   <aside id="settings" hidden>
     <div class="settings-head">
@@ -23,17 +23,17 @@
   <main>
     <div class="scores">
       <span>Skor: <strong id="score">0</strong></span>
-      <button id="menu-button" type="button">Menü</button>
       <span>En yüksek: <strong id="best">0</strong></span>
     </div>
 
     <div class="board">
       <canvas id="canvas"></canvas>
+      <button id="menu-button" type="button" aria-label="Menü">&#9881;&#xFE0E;</button>
 
       <div id="start-screen" class="overlay">
         <h1>Yılan</h1>
         <p class="for-keyboard">Yön: ok tuşları veya WASD<br>Başlat: Enter · Menü: Esc</p>
-        <p class="for-touch">Yön: parmağını kaydır<br>Menü: üstteki düğme</p>
+        <p class="for-touch">Yön: parmağını kaydır<br>Menü: sağ üstteki çark</p>
         <p>En yüksek skor: <strong id="start-best">0</strong></p>
         <button id="start-button" type="button" class="primary">Başla</button>
       </div>

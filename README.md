@@ -10,7 +10,7 @@ Tarayıcıda oynanan, temalı ve üç boyutlu görünümlü yılan oyunu.
 |---|---|---|
 | Başlat | Enter veya "Başla" | "Başla" |
 | Yön | Ok tuşları veya WASD | Parmağını kaydır |
-| Menü | Esc | "Menü" düğmesi |
+| Menü | Esc | Sağ üstteki çark |
 
 - Her yem yılanı uzatır, 10 puan kazandırır ve oyunu biraz hızlandırır.
 - Kenardan çıkan yılan karşı taraftan girer. Kendine çarparsa oyun biter.

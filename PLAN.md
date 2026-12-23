@@ -27,10 +27,10 @@ Tarayıcıda, klavyeyle oynanan, hazır temaları olan yılan oyunu.
 
 ## Telefon ve tablet
 - Ekranın herhangi bir yerinde parmak kaydırmak yılanı o yöne döndürür.
-- Dokunmatik cihazlarda skorların arasında "Menü" düğmesi görünür.
+- Dokunmatik cihazlarda oyun alanının sağ üst köşesinde, alanın üzerinde duran bir çark düğmesi vardır; menüyü açar.
 - Sayfa kaymaz.
-- Telefonda oyun yatay oynanır ve alan tam tepeden görünür. Alan ekranı doldurur: 18 satır, sütun sayısı ekran genişliğine göre.
-- Telefon dik tutulursa "Telefonu yan çevir" yazar ve oyun bekler; çevirince geri sayımla devam eder.
+- Telefonda oyun yatay oynanır ve alan tam tepeden görünür. Alan, kenarlarda boşluk bırakarak ekranı doldurur: 18 satır, sütun sayısı ekran genişliğine göre.
+- Telefon dik tutulursa "Oyunu oynamak için telefonun ekran döndürmesini aç ve yan çevir" yazar ve oyun bekler; çevirince geri sayımla devam eder.
 - "Başla" ile tam ekran istenir. iPhone Safari bunu desteklemez.
 - Tablet ve bilgisayarda alan 20 x 20 ve eğik kalır.
 
