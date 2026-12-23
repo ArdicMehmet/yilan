@@ -1,6 +1,6 @@
 # Yılan: Oyun Planı
 
-Tarayıcıda, klavyeyle oynanan neon görünümlü yılan oyunu.
+Tarayıcıda, klavyeyle oynanan, hazır temaları olan yılan oyunu.
 
 ## Kurallar
 - Alan 20 x 20 karedir.
@@ -29,11 +29,31 @@ Tarayıcıda, klavyeyle oynanan neon görünümlü yılan oyunu.
 ## En yüksek skor
 - Tarayıcıda (localStorage) saklanır, sayfa kapansa da kalır.
 
-## Görünüm
-- Siyaha yakın zemin, çok silik ızgara çizgileri.
-- Parlayan camgöbeği-yeşil yılan; başı gövdesinden daha parlak.
-- Parlayan pembe yem.
+## Ayarlar
+- Sağ üst köşede her ekranda görünen bir çark düğmesi vardır.
+- Çark, tema listesini açar. Her tema adı ve renk paletiyle (arka plan, yılan, yem) gösterilir.
+- Kullanıcı yalnızca hazır temalardan seçer, renkleri tek tek ayarlayamaz.
+- Seçilen tema hemen uygulanır ve tarayıcıda (localStorage) saklanır.
+- Oyun sırasında ayarlar açılınca oyun durur. Kapatınca 3 saniyelik geri sayımla kaldığı yerden devam eder.
+- Panel çarkla, kapatma düğmesiyle veya Esc ile kapanır.
+
+## Temalar
+| Tema | Arka plan | Yılan | Yem |
+|---|---|---|---|
+| Neon (varsayılan) | Siyaha yakın | Camgöbeği-yeşil | Pembe |
+| Gün Batımı | Koyu mor | Turuncu | Sarı |
+| Okyanus | Koyu lacivert | Açık mavi | Mercan |
+| Orman | Koyu yeşil | Açık yeşil | Kırmızı |
+| Yılbaşı | Gece mavisi | Kırmızı-beyaz çizgili | Hediye paketi |
+
+- Tüm temalarda yılan ve yem parlar, başı gövdesinden ayırt edilir, ızgara çizgileri çok siliktir.
+- Düğmeler ve yazılar da seçilen temanın renklerine uyar.
 - Arayüz metinleri Türkçe.
+
+### Yılbaşı teması
+- Yılan, baston şekeri gibi çapraz kırmızı-beyaz çizgilidir.
+- Yemler kurdeleli hediye paketleridir. Paket rengi her yemde değişir.
+- Arka planda hafif kar yağar. Kar, yılanı ve yemi görmeyi zorlaştırmaz.
 
 ## Teknik
 - Saf HTML, CSS ve JavaScript. Kütüphane, kurulum veya internet gerekmez.
@@ -42,4 +62,4 @@ Tarayıcıda, klavyeyle oynanan neon görünümlü yılan oyunu.
 - Çalıştırma: `index.html` dosyasını tarayıcıda açmak yeterlidir.
 
 ## Kapsam dışı
-- Duraklatma, ses efektleri ve telefon desteği.
+- Duraklatma tuşu, kullanıcının kendi rengini seçmesi, ses efektleri ve telefon desteği.
