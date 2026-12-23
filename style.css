@@ -44,7 +44,7 @@ strong { color: var(--snake); }
 
 .board {
   position: relative;
-  aspect-ratio: 600 / 540;
+  aspect-ratio: var(--ratio, 1.111);
   container-type: inline-size;  /* lets overlay text scale with the board */
 }
 
@@ -157,3 +157,26 @@ button:hover, button:focus-visible { box-shadow: 0 0 12px var(--snake); }
   .primary { padding: 4px 18px; font-size: 0.95rem; }
   #menu { gap: 8px; }
 }
+
+/* Phone: the board fills the screen under a thin score bar */
+body.phone main {
+  width: min(100vw, (100vh - 44px) * var(--ratio));
+  width: min(100vw, (100dvh - 44px) * var(--ratio));
+}
+.phone .scores { height: 44px; margin: 0; padding: 0 max(12px, env(safe-area-inset-right)) 0 max(12px, env(safe-area-inset-left)); font-size: 1rem; }
+.phone #menu-button { min-height: 36px; }
+.phone .overlay { border-radius: 0; }
+
+#rotate {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: var(--bg);
+  font-size: 1.4rem;
+}
+#rotate span { font-size: 5rem; color: var(--snake); }

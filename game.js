@@ -1,6 +1,9 @@
-const GRID_SIZE = 20;
 const CELL_SIZE = 30;
-const BOARD_SIZE = GRID_SIZE * CELL_SIZE;
+const GRID_SIZE = 20;
+const PHONE_ROWS = 18;
+const PHONE_BAR_PX = 44; // height of the score bar on a phone
+// Phones get a flat, screen-filling board; everything else keeps the tilted square.
+const isPhone = matchMedia("(pointer: coarse)").matches && Math.min(screen.width, screen.height) < 600;
 const START_DELAY_MS = 150;
 const MIN_DELAY_MS = 70;
 const DELAY_STEP_MS = 3;
@@ -8,10 +11,8 @@ const FOOD_POINTS = 10;
 const COUNTDOWN_MS = 3000;
 const SWIPE_MIN_PX = 18;
 const TURN_BOOST = 2.5;  // the current cell is finished this much faster while a turn waits
-const VIEW_HEIGHT = 540;
-const VIEW_TOP = 30;
-const VIEW_DEPTH = 490;
-const TILT = 0.3;
+const VIEW_TOP = isPhone ? 0 : 30;
+const TILT = isPhone ? 0 : 0.3;
 const RADIUS = 13;       // thickness of the snake
 const SAMPLE_GAP = 3;
 const STRAIGHT_GAP = 15; // straight parts need far fewer samples
@@ -56,7 +57,13 @@ const context = canvas.getContext("2d");
 const settingsPanel = element("settings");
 const menu = element("menu");
 let isAway = false;     // another tab or window is in front
+let isUpright = false;  // phone held the wrong way
 
+let columns;
+let rows;
+let boardWidth;
+let boardHeight;
+let viewHeight;
 let snake;            // head first
 let direction;
 let turnQueue;        // turns pressed but not yet applied
@@ -74,8 +81,8 @@ let theme = THEMES.find((item) => item.id === readStorage(THEME_KEY)) || THEMES[
 let lastFrameTime = 0;
 
 const snowflakes = Array.from({ length: SNOWFLAKE_COUNT }, () => ({
-  x: Math.random() * BOARD_SIZE,
-  y: Math.random() * BOARD_SIZE,
+  x: Math.random(),      // share of the board width
+  y: Math.random(),
   radius: 1 + Math.random() * 2,
   speed: 20 + Math.random() * 30,
   phase: Math.random() * Math.PI * 2,
@@ -89,12 +96,29 @@ function writeStorage(key, value) {
   try { localStorage.setItem(key, value); } catch { /* storage may be blocked */ }
 }
 
+// On a phone the number of columns follows the shape of the screen held sideways.
+function sizeBoard() {
+  const long = Math.max(window.innerWidth, window.innerHeight);
+  const short = Math.min(window.innerWidth, window.innerHeight);
+  rows = isPhone ? PHONE_ROWS : GRID_SIZE;
+  columns = isPhone ? Math.round(PHONE_ROWS * long / (short - PHONE_BAR_PX)) : GRID_SIZE;
+  boardWidth = columns * CELL_SIZE;
+  boardHeight = rows * CELL_SIZE;
+  viewHeight = isPhone ? boardHeight : 540;
+  canvas.width = boardWidth * 2;
+  canvas.height = viewHeight * 2;
+  context.setTransform(2, 0, 0, 2, 0, 0);
+  document.documentElement.style.setProperty("--ratio", boardWidth / viewHeight);
+}
+
 function resetGame() {
-  const middle = GRID_SIZE / 2;
-  snake = [0, 1, 2].map((offset) => ({ x: middle - offset, y: middle }));
+  sizeBoard();
+  const middle = Math.floor(columns / 2);
+  const row = Math.floor(rows / 2);
+  snake = [0, 1, 2].map((offset) => ({ x: middle - offset, y: row }));
   direction = { x: 1, y: 0 };
   turnQueue = [];
-  previousTail = { x: middle - 3, y: middle };
+  previousTail = { x: middle - 3, y: row };
   eatenFood = null;
   score = 0;
   stepDelay = START_DELAY_MS;
@@ -106,8 +130,8 @@ function resetGame() {
 function placeFood() {
   const occupied = new Set(snake.map((part) => `${part.x},${part.y}`));
   const freeCells = [];
-  for (let x = 0; x < GRID_SIZE; x++) {
-    for (let y = 0; y < GRID_SIZE; y++) {
+  for (let x = 0; x < columns; x++) {
+    for (let y = 0; y < rows; y++) {
       if (!occupied.has(`${x},${y}`)) freeCells.push({ x, y });
     }
   }
@@ -160,8 +184,8 @@ function queueTurn(turn) {
 function step() {
   direction = turnQueue.shift() || direction;
   const head = {
-    x: (snake[0].x + direction.x + GRID_SIZE) % GRID_SIZE,
-    y: (snake[0].y + direction.y + GRID_SIZE) % GRID_SIZE,
+    x: (snake[0].x + direction.x + columns) % columns,
+    y: (snake[0].y + direction.y + rows) % rows,
   };
   const isEating = food !== null && head.x === food.x && head.y === food.y;
   // The tail cell is freed during this step unless the snake grows.
@@ -245,11 +269,12 @@ function buildThemeList() {
 
 // Board coordinates to the tilted view. Farther rows are smaller and closer together.
 function project(u, v, lift = 0) {
-  const depth = v / BOARD_SIZE;
+  if (isPhone) return { x: u, y: v, scale: 1 }; // straight from above
+  const depth = v / boardHeight;
   const scale = 1 / (1 + TILT * (1 - depth));
   return {
-    x: BOARD_SIZE / 2 + (u - BOARD_SIZE / 2) * scale * 0.97,
-    y: VIEW_TOP + VIEW_DEPTH * depth * scale - lift * scale,
+    x: boardWidth / 2 + (u - boardWidth / 2) * scale * 0.97,
+    y: VIEW_TOP + 490 * depth * scale - lift * scale,
     scale,
   };
 }
@@ -277,8 +302,7 @@ function shade(rgb, light, ambient = 0.42) {
 }
 
 function drawBoard() {
-  const size = BOARD_SIZE;
-  const corners = [project(0, 0), project(size, 0), project(size, size), project(0, size)];
+  const corners = [project(0, 0), project(boardWidth, 0), project(boardWidth, boardHeight), project(0, boardHeight)];
   const front = [corners[3], corners[2]];
   fillPolygon([...front.map((p) => ({ x: p.x, y: p.y })), { x: front[1].x, y: front[1].y + 16 }, { x: front[0].x, y: front[0].y + 16 }],
     shade(toRgb(theme.snake), 0.2));
@@ -286,12 +310,12 @@ function drawBoard() {
   context.lineWidth = 1;
   context.strokeStyle = "rgba(255, 255, 255, 0.07)";
   context.beginPath();
-  for (let line = CELL_SIZE; line < size; line += CELL_SIZE) {
-    for (const [from, to] of [[project(line, 0), project(line, size)], [project(0, line), project(size, line)]]) {
-      context.moveTo(from.x, from.y);
-      context.lineTo(to.x, to.y);
-    }
-  }
+  const addLine = (from, to) => {
+    context.moveTo(from.x, from.y);
+    context.lineTo(to.x, to.y);
+  };
+  for (let u = CELL_SIZE; u < boardWidth; u += CELL_SIZE) addLine(project(u, 0), project(u, boardHeight));
+  for (let v = CELL_SIZE; v < boardHeight; v += CELL_SIZE) addLine(project(0, v), project(boardWidth, v));
   context.stroke();
   context.strokeStyle = theme.snake;
   context.lineWidth = 2;
@@ -304,9 +328,9 @@ function drawBoard() {
 function drawSnow(time, elapsed) {
   context.fillStyle = "rgba(255, 255, 255, 0.45)";
   for (const flake of snowflakes) {
-    flake.y = (flake.y + flake.speed * elapsed / 1000) % BOARD_SIZE;
-    const u = flake.x + Math.sin(time / 1200 + flake.phase) * 8;
-    const point = project(Math.max(0, Math.min(BOARD_SIZE, u)), flake.y);
+    flake.y = (flake.y + flake.speed * elapsed / 1000 / boardHeight) % 1;
+    const u = flake.x * boardWidth + Math.sin(time / 1200 + flake.phase) * 8;
+    const point = project(Math.max(0, Math.min(boardWidth, u)), flake.y * boardHeight);
     context.beginPath();
     context.arc(point.x, point.y, flake.radius * point.scale, 0, Math.PI * 2);
     context.fill();
@@ -379,12 +403,12 @@ function trim(points, start, end) {
 
 // Splits at the board edges and moves each part back onto the board.
 function wrapRuns(points) {
-  const tileOf = (a, b) => [Math.floor((a.u + b.u) / 2 / BOARD_SIZE), Math.floor((a.v + b.v) / 2 / BOARD_SIZE)];
+  const tileOf = (a, b) => [Math.floor((a.u + b.u) / 2 / boardWidth), Math.floor((a.v + b.v) / 2 / boardHeight)];
   const runs = [];
   let key = "";
   for (let i = 0; i < points.length - 1; i++) {
     const [column, row] = tileOf(points[i], points[i + 1]);
-    const move = (p) => ({ u: p.u - column * BOARD_SIZE, v: p.v - row * BOARD_SIZE, s: p.s });
+    const move = (p) => ({ u: p.u - column * boardWidth, v: p.v - row * boardHeight, s: p.s });
     if (key !== `${column},${row}`) {
       key = `${column},${row}`;
       runs.push([move(points[i])]);
@@ -536,7 +560,7 @@ function drawGift(u, v, style) {
   const top = (du, dv) => project(u + du, v + dv, height);
   const ground = (du, dv) => project(u + du, v + dv);
   const face = (points, rgb, light) => fillPolygon(points, shade(rgb, light));
-  const side = u < BOARD_SIZE / 2 ? half : -half;
+  const side = u < boardWidth / 2 ? half : -half;
   face([ground(side, -half), ground(side, half), top(side, half), top(side, -half)], box, 0.3);
   face([ground(-half, half), ground(half, half), top(half, half), top(-half, half)], box, 0.55);
   face([top(-half, -half), top(half, -half), top(half, half), top(-half, half)], box, 0.8);
@@ -613,7 +637,7 @@ function drawObjects() {
 }
 
 function update(elapsed) {
-  if (!menu.hidden || isAway) return;
+  if (!menu.hidden || isAway || isUpright) return;
   if (gameState === "countdown") {
     countdownLeft -= elapsed;
     element("countdown").textContent = Math.ceil(countdownLeft / 1000);
@@ -635,7 +659,7 @@ function frame(time) {
   const elapsed = Math.min(time - lastFrameTime, 50);
   lastFrameTime = time;
   update(elapsed);
-  context.clearRect(0, 0, BOARD_SIZE, VIEW_HEIGHT);
+  context.clearRect(0, 0, boardWidth, viewHeight);
   drawBoard();
   if (theme.isNewYear) drawSnow(time, elapsed);
   drawObjects();
@@ -689,18 +713,42 @@ element("menu-button").addEventListener("click", () => (menu.hidden ? openMenu()
 window.addEventListener("blur", () => setAway(true));
 window.addEventListener("focus", () => setAway(false));
 document.addEventListener("visibilitychange", () => setAway(document.hidden));
-window.addEventListener("resize", drawScenery);
+// A phone held upright shows a notice and the game waits.
+function checkOrientation() {
+  const upright = isPhone && window.innerHeight > window.innerWidth;
+  element("rotate").hidden = !upright;
+  if (upright === isUpright) return;
+  isUpright = upright;
+  if (!upright && menu.hidden) resumeGame();
+}
 
-element("start-button").addEventListener("click", startGame);
-element("restart-button").addEventListener("click", startGame);
+window.addEventListener("resize", () => {
+  drawScenery();
+  checkOrientation();
+  if (isPhone && gameState === "start") resetGame();
+});
+
+// Hides the browser bars where the phone allows it (iPhone Safari does not).
+async function startFromButton() {
+  if (isPhone && !document.fullscreenElement) {
+    try {
+      await document.documentElement.requestFullscreen();
+      await screen.orientation.lock("landscape");
+    } catch { /* not supported: play inside the browser window */ }
+    await new Promise((resolve) => setTimeout(resolve, 300)); // let the new size settle
+  }
+  startGame();
+}
+
+element("start-button").addEventListener("click", startFromButton);
+element("restart-button").addEventListener("click", startFromButton);
 element("resume-button").addEventListener("click", closeMenu);
 element("settings-button").addEventListener("click", () => { settingsPanel.hidden = false; });
 element("close-settings").addEventListener("click", () => { settingsPanel.hidden = true; });
 
-canvas.width = BOARD_SIZE * 2;
-canvas.height = VIEW_HEIGHT * 2;
-context.scale(2, 2);
+document.body.classList.toggle("phone", isPhone);
 buildThemeList();
 applyTheme(theme);
 resetGame();
+checkOrientation();
 requestAnimationFrame(frame);

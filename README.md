@@ -16,6 +16,7 @@ Tarayıcıda oynanan, temalı ve üç boyutlu görünümlü yılan oyunu.
 - Kenardan çıkan yılan karşı taraftan girer. Kendine çarparsa oyun biter.
 - Başka sekmeye geçince oyun durur, dönünce geri sayımla devam eder.
 - En yüksek skor ve seçilen tema tarayıcıda saklanır.
+- Telefonda oyun yatay ve tepeden oynanır, alan ekranı doldurur.
 
 ## Temalar
 
