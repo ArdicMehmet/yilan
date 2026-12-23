@@ -11,6 +11,12 @@
 body {
   margin: 0;
   min-height: 100vh;
+  min-height: 100dvh;
+  overflow: hidden;
+  touch-action: none;       /* swipes steer the snake instead of scrolling */
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -21,10 +27,14 @@ body {
 
 #scenery { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; }
 
-main { width: min(90vw, 88vh, 640px); }
+main {
+  width: min(96vw, (100vh - 90px) * 1.11, 640px);
+  width: min(96vw, (100dvh - 90px) * 1.11, 640px);
+}
 
 .scores {
   display: flex;
+  align-items: center;
   justify-content: space-between;
   margin-bottom: 10px;
   font-size: 1.1rem;
@@ -35,6 +45,7 @@ strong { color: var(--snake); }
 .board {
   position: relative;
   aspect-ratio: 600 / 540;
+  container-type: inline-size;  /* lets overlay text scale with the board */
 }
 
 canvas { display: block; width: 100%; height: 100%; }
@@ -55,7 +66,7 @@ canvas { display: block; width: 100%; height: 100%; }
 
 h1 {
   margin: 0;
-  font-size: 3rem;
+  font-size: clamp(1.6rem, 10cqw, 3rem);
   color: var(--snake);
   text-shadow: 0 0 16px var(--snake);
 }
@@ -68,7 +79,7 @@ h1 {
 }
 
 #countdown {
-  font-size: 6rem;
+  font-size: clamp(3rem, 22cqw, 6rem);
   font-weight: bold;
   background: transparent;
   text-shadow: 0 0 20px var(--food);
@@ -91,12 +102,13 @@ button:hover, button:focus-visible { box-shadow: 0 0 12px var(--snake); }
 
 #settings {
   position: fixed;
-  top: 16px;
-  right: 16px;
+  top: max(16px, env(safe-area-inset-top));
+  right: max(16px, env(safe-area-inset-right));
   z-index: 2;
   width: min(280px, calc(100vw - 32px));
   max-height: calc(100vh - 32px);
   overflow-y: auto;
+  touch-action: pan-y;
   padding: 14px;
   background: var(--bg);
   border: 2px solid var(--snake);
@@ -125,4 +137,23 @@ button:hover, button:focus-visible { box-shadow: 0 0 12px var(--snake); }
   height: 18px;
   border-radius: 50%;
   border: 1px solid var(--text);
+}
+
+.overlay p { margin: 2.5cqw 0; font-size: clamp(0.8rem, 4cqw, 1rem); }
+#menu-button, .for-touch { display: none; }
+
+@media (pointer: coarse) {
+  #menu-button { display: block; min-height: 40px; padding: 4px 18px; }
+  .for-touch { display: block; }
+  .for-keyboard { display: none; }
+}
+
+/* Short screens, such as a phone held sideways */
+@media (max-height: 500px) {
+  .scores { margin-bottom: 4px; }
+  .overlay { gap: 2px; }
+  .overlay h1 { font-size: 1.5rem; }
+  .overlay p { margin: 2px 0; font-size: 0.8rem; }
+  .primary { padding: 4px 18px; font-size: 0.95rem; }
+  #menu { gap: 8px; }
 }

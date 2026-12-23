@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Yılan</title>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -20,6 +20,7 @@
   <main>
     <div class="scores">
       <span>Skor: <strong id="score">0</strong></span>
+      <button id="menu-button" type="button">Menü</button>
       <span>En yüksek: <strong id="best">0</strong></span>
     </div>
 
@@ -28,7 +29,8 @@
 
       <div id="start-screen" class="overlay">
         <h1>Yılan</h1>
-        <p>Yön: ok tuşları veya WASD<br>Başlat: Enter · Menü: Esc</p>
+        <p class="for-keyboard">Yön: ok tuşları veya WASD<br>Başlat: Enter · Menü: Esc</p>
+        <p class="for-touch">Yön: parmağını kaydır<br>Menü: üstteki düğme</p>
         <p>En yüksek skor: <strong id="start-best">0</strong></p>
         <button id="start-button" type="button" class="primary">Başla</button>
       </div>

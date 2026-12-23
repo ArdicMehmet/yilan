@@ -6,6 +6,7 @@ const MIN_DELAY_MS = 70;
 const DELAY_STEP_MS = 3;
 const FOOD_POINTS = 10;
 const COUNTDOWN_MS = 3000;
+const SWIPE_MIN_PX = 18;
 const TURN_BOOST = 2.5;  // the current cell is finished this much faster while a turn waits
 const VIEW_HEIGHT = 540;
 const VIEW_TOP = 30;
@@ -662,6 +663,28 @@ document.addEventListener("keydown", (event) => {
     startGame();
   }
 });
+
+// One finger can chain turns: each recognised swipe starts the next one.
+let swipeStart = null;
+document.addEventListener("pointerdown", (event) => {
+  const isOnControl = event.target.closest("button, #settings");
+  if (event.pointerType !== "mouse" && !isOnControl) swipeStart = { id: event.pointerId, x: event.clientX, y: event.clientY };
+});
+document.addEventListener("pointermove", (event) => {
+  if (!swipeStart || event.pointerId !== swipeStart.id) return;
+  const x = event.clientX - swipeStart.x;
+  const y = event.clientY - swipeStart.y;
+  if (Math.max(Math.abs(x), Math.abs(y)) < SWIPE_MIN_PX) return;
+  swipeStart = { id: event.pointerId, x: event.clientX, y: event.clientY };
+  if (menu.hidden && (gameState === "playing" || gameState === "countdown")) {
+    queueTurn(Math.abs(x) > Math.abs(y) ? { x: Math.sign(x), y: 0 } : { x: 0, y: Math.sign(y) });
+  }
+});
+for (const type of ["pointerup", "pointercancel"]) {
+  document.addEventListener(type, () => { swipeStart = null; });
+}
+
+element("menu-button").addEventListener("click", () => (menu.hidden ? openMenu() : closeMenu()));
 
 window.addEventListener("blur", () => setAway(true));
 window.addEventListener("focus", () => setAway(false));

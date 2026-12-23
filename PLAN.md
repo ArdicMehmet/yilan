@@ -25,6 +25,11 @@ Tarayıcıda, klavyeyle oynanan, hazır temaları olan yılan oyunu.
 - Dönüş beklerken yılan içinde olduğu kareyi 2,5 kat hızlı tamamlar, böylece tuşa gecikmeden uyar.
 - Başlatma ve yeniden başlatma: Enter veya ekrandaki düğme.
 
+## Telefon ve tablet
+- Ekranın herhangi bir yerinde parmak kaydırmak yılanı o yöne döndürür.
+- Dokunmatik cihazlarda skorların arasında "Menü" düğmesi görünür.
+- Dikey ve yatay ekrana sığar, sayfa kaymaz.
+
 ## Ekranlar
 - Başlangıç: oyunun adı, kontroller, en yüksek skor ve "Başla" düğmesi.
 - Oyun: alanın üstünde skor ve en yüksek skor.
@@ -74,4 +79,4 @@ Tarayıcıda, klavyeyle oynanan, hazır temaları olan yılan oyunu.
 - Çalıştırma: `index.html` dosyasını tarayıcıda açmak yeterlidir.
 
 ## Kapsam dışı
-- Duraklatma tuşu, kullanıcının kendi rengini seçmesi, ses efektleri ve telefon desteği.
+- Duraklatma tuşu, kullanıcının kendi rengini seçmesi, ve ses efektleri.
