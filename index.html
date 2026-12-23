@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yılan</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="scenery" aria-hidden="true"></canvas>
+
+  <aside id="settings" hidden>
+    <div class="settings-head">
+      <h2>Temalar</h2>
+      <button id="close-settings" type="button" aria-label="Kapat">&#10005;</button>
+    </div>
+    <div id="theme-list"></div>
+  </aside>
+
+  <main>
+    <div class="scores">
+      <span>Skor: <strong id="score">0</strong></span>
+      <span>En yüksek: <strong id="best">0</strong></span>
+    </div>
+
+    <div class="board">
+      <canvas id="canvas"></canvas>
+
+      <div id="start-screen" class="overlay">
+        <h1>Yılan</h1>
+        <p>Yön: ok tuşları veya WASD<br>Başlat: Enter · Menü: Esc</p>
+        <p>En yüksek skor: <strong id="start-best">0</strong></p>
+        <button id="start-button" type="button" class="primary">Başla</button>
+      </div>
+
+      <div id="over-screen" class="overlay" hidden>
+        <h1 id="over-title">Oyun bitti</h1>
+        <p id="record" hidden>Yeni rekor!</p>
+        <p>Skor: <strong id="over-score">0</strong><br>En yüksek: <strong id="over-best">0</strong></p>
+        <button id="restart-button" type="button" class="primary">Tekrar oyna</button>
+      </div>
+
+      <div id="countdown" class="overlay" hidden></div>
+
+      <div id="menu" class="overlay" hidden>
+        <h1>Menü</h1>
+        <button id="resume-button" type="button" class="primary">Devam et</button>
+        <button id="settings-button" type="button" class="primary">Ayarlar</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="scenery.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

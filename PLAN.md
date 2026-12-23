@@ -15,10 +15,14 @@ Tarayıcıda, klavyeyle oynanan, hazır temaları olan yılan oyunu.
 - Başlangıçta yılan 150 ms'de bir kare ilerler.
 - Her yemde bu süre 3 ms kısalır, en az 70 ms olur.
 
+## Akıcılık
+- Yılan kareden kareye zıplamaz, adımlar arasında kesintisiz kayar. Kurallar yine kare kare işler.
+
 ## Kontroller
 - Yön: ok tuşları veya WASD.
 - Yılan doğrudan ters yöne dönemez.
-- Hızlı basılan iki yön tuşu sırayla uygulanır, tuş kaybolmaz.
+- Hızlı basılan iki yön tuşu sırayla uygulanır, tuş kaybolmaz. En fazla iki dönüş bekler, daha fazlası birikmez; son basılan tuş geçerlidir.
+- Dönüş beklerken yılan içinde olduğu kareyi 2,5 kat hızlı tamamlar, böylece tuşa gecikmeden uyar.
 - Başlatma ve yeniden başlatma: Enter veya ekrandaki düğme.
 
 ## Ekranlar
@@ -29,13 +33,21 @@ Tarayıcıda, klavyeyle oynanan, hazır temaları olan yılan oyunu.
 ## En yüksek skor
 - Tarayıcıda (localStorage) saklanır, sayfa kapansa da kalır.
 
-## Ayarlar
-- Sağ üst köşede her ekranda görünen bir çark düğmesi vardır.
-- Çark, tema listesini açar. Her tema adı ve renk paletiyle (arka plan, yılan, yem) gösterilir.
-- Kullanıcı yalnızca hazır temalardan seçer, renkleri tek tek ayarlayamaz.
-- Seçilen tema hemen uygulanır ve tarayıcıda (localStorage) saklanır.
-- Oyun sırasında ayarlar açılınca oyun durur. Kapatınca 3 saniyelik geri sayımla kaldığı yerden devam eder.
-- Panel çarkla, kapatma düğmesiyle veya Esc ile kapanır.
+## Menü ve ayarlar
+- Esc, "Devam et" ve "Ayarlar" seçenekli menüyü açar ve oyun durur. Sağ üstte düğme yoktur.
+- "Ayarlar" tıklanınca tema listesi sağ üstte açılır. Her tema adı ve renk paletiyle gösterilir.
+- Kullanıcı yalnızca hazır temalardan seçer. Seçim hemen uygulanır ve tarayıcıda saklanır.
+- "Devam et" veya Esc menüyü kapatır. Oyun 3 saniyelik geri sayımla devam eder.
+- Başka sekmeye veya pencereye geçilince oyun kendiliğinden durur. Geri dönülünce 3 saniyelik geri sayımla kendiliğinden devam eder.
+
+## Üç boyut
+- Oyun alanı hafif açıyla, derinlikli ve kalınlığı olan bir zemin olarak görünür.
+- Yılan silindir gibi kabarık, parlak ve gölgelidir. Yemler hacimlidir.
+
+## Sayfa arka planı
+- Oyun alanının dışında seçili temaya uygun, soluk ve göz yormayan resimler çizilir.
+- Neon: şehir silueti. Gün Batımı: güneş ve dağlar. Okyanus: dalgalar ve balıklar. Orman: çam ağaçları. Yılbaşı: karlı tepeler, süslü çamlar, kardan adam.
+- Resimler kodla çizilir, resim dosyası veya internet gerekmez.
 
 ## Temalar
 | Tema | Arka plan | Yılan | Yem |
@@ -51,14 +63,14 @@ Tarayıcıda, klavyeyle oynanan, hazır temaları olan yılan oyunu.
 - Arayüz metinleri Türkçe.
 
 ### Yılbaşı teması
-- Yılan, baston şekeri gibi çapraz kırmızı-beyaz çizgilidir.
+- Yılan gerçek bir baston şekeri gibidir: kesintisiz, yuvarlak, parlak, çapraz kırmızı-beyaz çizgili.
 - Yemler kurdeleli hediye paketleridir. Paket rengi her yemde değişir.
 - Arka planda hafif kar yağar. Kar, yılanı ve yemi görmeyi zorlaştırmaz.
 
 ## Teknik
 - Saf HTML, CSS ve JavaScript. Kütüphane, kurulum veya internet gerekmez.
 - Oyun alanı canvas ile çizilir.
-- Dosyalar: `index.html`, `style.css`, `game.js`.
+- Dosyalar: `index.html`, `style.css`, `game.js`, `scenery.js`.
 - Çalıştırma: `index.html` dosyasını tarayıcıda açmak yeterlidir.
 
 ## Kapsam dışı
