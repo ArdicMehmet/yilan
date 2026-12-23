@@ -593,7 +593,6 @@ function drawObjects() {
   const next = runs[0][1];
   const length = Math.hypot(head.u - next.u, head.v - next.v) || 1;
   const forward = { x: (head.u - next.u) / length, y: (head.v - next.v) / length };
-  pieces.push({ depth: head.v + 6, draw: () => drawHead(head.u, head.v, forward) });
 
   const foods = [];
   if (food !== null) foods.push([food, giftIndex]);
@@ -636,6 +635,8 @@ function drawObjects() {
     }
   }
   flush();
+  // Drawn last so the neck never covers the head.
+  drawHead(head.u, head.v, forward);
 }
 
 function update(elapsed) {
